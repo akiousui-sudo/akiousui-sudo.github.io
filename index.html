@@ -45,6 +45,12 @@
   .cdesc{font-size:12.5px;color:var(--sub);margin-top:2px}
   .arrow{flex-shrink:0;color:var(--accent);font-size:20px;font-weight:700}
   .lock{flex-shrink:0;color:var(--sub);font-size:15px}
+  .icon img{width:100%;height:100%;border-radius:14px;display:block;object-fit:cover}
+  .badge.soon{background:#eceff3;color:#6b7686}
+  .card.soon{cursor:default;opacity:.72}
+  .card.soon:hover{transform:none;box-shadow:0 1px 3px rgba(20,40,80,.05)}
+  .soon-tag{flex-shrink:0;font-size:11px;font-weight:700;color:#6b7686;background:#eceff3;
+    padding:3px 9px;border-radius:20px}
 
   footer{text-align:center;font-size:11.5px;color:var(--sub);padding:20px;line-height:1.8}
 
@@ -68,15 +74,15 @@
 <header>
   <div class="brand">fp-bits<br><small>ファイナンシャル・ツール</small></div>
   <div class="company">有限会社ビッツ</div>
-  <div class="lead">確定拠出年金・退職金・年金に関する試算ツールをまとめています。ご利用になりたいツールをお選びください。</div>
+  <div class="lead">確定拠出年金・退職金・年金に関する試算ツールと、業務用のツールをまとめています。ご利用になりたいツールをお選びください。</div>
 </header>
 
 <main>
 
-  <div class="sec-label">会員向けツール <span class="badge member">合言葉が必要です</span></div>
+  <div class="sec-label">会員・お客様向けツール <span class="badge member">アプリ側で合言葉などが必要です</span></div>
 
   <a class="card" href="/ranking/">
-    <div class="icon">🏆</div>
+    <div class="icon"><img src="/ranking/icon.png" alt="" loading="lazy" onerror="iconFail(this,'🏆')"></div>
     <div class="ctext">
       <div class="ctitle">DC運用商品 ランキング</div>
       <div class="cdesc">forche・SBIいろどり年金・SBI iDeCoの積立成績を1〜20年で表示</div>
@@ -84,10 +90,19 @@
     <div class="arrow">›</div>
   </a>
 
+  <a class="card" href="/dc-takumi/">
+    <div class="icon"><img src="/dc-takumi/icon-192.png" alt="" loading="lazy" onerror="iconFail(this,'🌿')"></div>
+    <div class="ctext">
+      <div class="ctitle">DC匠アプリ</div>
+      <div class="cdesc">年齢だけで、退職金・DC一時金の受取パターンごとの税負担を試算</div>
+    </div>
+    <div class="arrow">›</div>
+  </a>
+
   <div class="sec-label">テスト公開中のツール <span class="badge test">パスワードが必要です</span></div>
 
-  <div class="card" onclick="openGated('/taishokukin/')">
-    <div class="icon">💰</div>
+  <div class="card" role="link" tabindex="0" onclick="openGated('/taishokukin/')" onkeydown="if(event.key==='Enter')openGated('/taishokukin/')">
+    <div class="icon"><img src="/taishokukin/icon-192.png" alt="" loading="lazy" onerror="iconFail(this,'💰')"></div>
     <div class="ctext">
       <div class="ctitle">退職金 受取計算</div>
       <div class="cdesc">一時金・年金など受取方法ごとの手取りをかんたんに試算</div>
@@ -95,8 +110,17 @@
     <div class="lock">🔒</div>
   </div>
 
-  <div class="card" onclick="openGated('/zaishoku/')">
-    <div class="icon">📊</div>
+  <div class="card" role="link" tabindex="0" onclick="openGated('/moraikata/')" onkeydown="if(event.key==='Enter')openGated('/moraikata/')">
+    <div class="icon"><img src="/moraikata/icon-192.png" alt="" loading="lazy" onerror="iconFail(this,'🧭')"></div>
+    <div class="ctext">
+      <div class="ctitle">退職金 もらい方診断</div>
+      <div class="cdesc">一時金・年金・組み合わせで受け取ったときの税と社会保険料を試算</div>
+    </div>
+    <div class="lock">🔒</div>
+  </div>
+
+  <div class="card" role="link" tabindex="0" onclick="openGated('/zaishoku/')" onkeydown="if(event.key==='Enter')openGated('/zaishoku/')">
+    <div class="icon"><img src="/zaishoku/icon-192.png" alt="" loading="lazy" onerror="iconFail(this,'📊')"></div>
     <div class="ctext">
       <div class="ctitle">在職老齢年金 シミュレーター</div>
       <div class="cdesc">働きながら受け取る年金の支給額を試算</div>
@@ -104,13 +128,98 @@
     <div class="lock">🔒</div>
   </div>
 
-  <div class="card" onclick="openGated('/meishi/')">
-    <div class="icon">📇</div>
+  <div class="card" role="link" tabindex="0" onclick="openGated('/dc-simulator/')" onkeydown="if(event.key==='Enter')openGated('/dc-simulator/')">
+    <div class="icon"><img src="/dc-simulator/icon-192.png" alt="" loading="lazy" onerror="iconFail(this,'🧮')"></div>
+    <div class="ctext">
+      <div class="ctitle">企業型DC・個人シミュレーション</div>
+      <div class="cdesc">会社拠出・選択制拠出による税金・社会保険料・年金への影響を比較</div>
+    </div>
+    <div class="lock">🔒</div>
+  </div>
+
+  <div class="sec-label">業務用・個別のお客様向け <span class="badge test">パスワードが必要です</span></div>
+
+  <div class="card" role="link" tabindex="0" onclick="openGated('/meishi/')" onkeydown="if(event.key==='Enter')openGated('/meishi/')">
+    <div class="icon"><img src="/meishi/icon-192.png" alt="" loading="lazy" onerror="iconFail(this,'📇')"></div>
     <div class="ctext">
       <div class="ctitle">名刺管理</div>
       <div class="cdesc">名刺の登録・検索・AI読み取り（Googleログインで同期）</div>
     </div>
     <div class="lock">🔒</div>
+  </div>
+
+  <div class="card" role="link" tabindex="0" onclick="openGated('/1to1/')" onkeydown="if(event.key==='Enter')openGated('/1to1/')">
+    <div class="icon"><img src="/1to1/icon-192.png" alt="" loading="lazy" onerror="iconFail(this,'🤝')"></div>
+    <div class="ctext">
+      <div class="ctitle">1to1ノート</div>
+      <div class="cdesc">BNI・交流会で出会った方との1to1の記録を蓄積・検索</div>
+    </div>
+    <div class="lock">🔒</div>
+  </div>
+
+  <div class="card" role="link" tabindex="0" onclick="openGated('/pdfmemo/')" onkeydown="if(event.key==='Enter')openGated('/pdfmemo/')">
+    <div class="icon">📝</div>
+    <div class="ctext">
+      <div class="ctitle">PDFメモ</div>
+      <div class="cdesc">PDFを開いてApple Pencilで直接メモ（iPad向け）</div>
+    </div>
+    <div class="lock">🔒</div>
+  </div>
+
+  <div class="card" role="link" tabindex="0" onclick="openGated('/shindansho3/')" onkeydown="if(event.key==='Enter')openGated('/shindansho3/')">
+    <div class="icon"><img src="/shindansho3/icon-192.png" alt="" loading="lazy" onerror="iconFail(this,'📋')"></div>
+    <div class="ctext">
+      <div class="ctitle">診断書アプリ３</div>
+      <div class="cdesc">社長の手取りを増やす７つの方法（最新版）</div>
+    </div>
+    <div class="lock">🔒</div>
+  </div>
+
+  <div class="card" role="link" tabindex="0" onclick="openGated('/shindansho2/')" onkeydown="if(event.key==='Enter')openGated('/shindansho2/')">
+    <div class="icon">📋</div>
+    <div class="ctext">
+      <div class="ctitle">診断書アプリ２</div>
+      <div class="cdesc">社長の手取りを増やす７つの方法（2026年9月版・保存用）</div>
+    </div>
+    <div class="lock">🔒</div>
+  </div>
+
+  <div class="card" role="link" tabindex="0" onclick="openGated('/shindansho/')" onkeydown="if(event.key==='Enter')openGated('/shindansho/')">
+    <div class="icon">📄</div>
+    <div class="ctext">
+      <div class="ctitle">診断書アプリ（初版）</div>
+      <div class="cdesc">社長の手取りを増やす７つの方法（最初の版・保存用）</div>
+    </div>
+    <div class="lock">🔒</div>
+  </div>
+
+  <div class="sec-label">準備中のツール <span class="badge soon">まだ公開していません</span></div>
+
+  <div class="card soon">
+    <div class="icon"><img src="data:image/png;base64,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" alt=""></div>
+    <div class="ctext">
+      <div class="ctitle">DC運用ナビ</div>
+      <div class="cdesc">確定拠出年金の目標と運用方法を考えるシミュレーション</div>
+    </div>
+    <div class="soon-tag">準備中</div>
+  </div>
+
+  <div class="card soon">
+    <div class="icon">🏥</div>
+    <div class="ctext">
+      <div class="ctitle">高額療養費 かんたん計算</div>
+      <div class="cdesc">医療費の自己負担の上限額をかんたんに試算</div>
+    </div>
+    <div class="soon-tag">準備中</div>
+  </div>
+
+  <div class="card soon">
+    <div class="icon">💴</div>
+    <div class="ctext">
+      <div class="ctitle">プレミアレシーブ3 設計イメージ</div>
+      <div class="cdesc">外貨建一時払終身保険の契約時の設計と受取・税金のイメージ</div>
+    </div>
+    <div class="soon-tag">準備中</div>
   </div>
 
 </main>
@@ -134,6 +243,7 @@
 <script>
   const GATE_PW = "bits2026";
   let pendingUrl = null;
+  function iconFail(img, emoji){ img.parentNode.textContent = emoji; }
   function norm(s){ return (s || "").trim().toLowerCase(); }
   function openGated(url){
     if(localStorage.getItem("fpbits_gate") === GATE_PW){ location.href = url; return; }
