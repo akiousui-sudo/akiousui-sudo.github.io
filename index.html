@@ -191,6 +191,11 @@
         <div class="ctitle">高額療養費 かんたん計算</div>
         <div class="cdesc">医療費の自己負担の上限額をかんたんに試算</div>
       </div>
+      <div class="card" role="link" tabindex="0" onclick="openGated('/shobyo/')" onkeydown="if(event.key==='Enter')openGated('/shobyo/')"><span class="mark">🔒</span><span class="dev claude">Claude</span>
+        <div class="icon"><img src="/shobyo/icon-192.png" alt="" loading="lazy" onerror="iconFail(this,'🩹')"></div>
+        <div class="ctitle">傷病手当金 かんたん計算</div>
+        <div class="cdesc">病気やけがで働けないときの傷病手当金と、月ごとの収入の減り方を計算します</div>
+      </div>
       <div class="pair">
       <div class="pair-label">万一の備え：続けて使う2本</div>
       <div class="pair-grid">
@@ -263,10 +268,12 @@
 <script>
   const GATE_PW = "bits2026";
   let pendingUrl = null;
+  function fresh(u){ return u.charAt(0) === '/' ? u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now().toString(36) : u; }
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a.card'); if (a && a.getAttribute('href').charAt(0) === '/'){ e.preventDefault(); location.href = fresh(a.getAttribute('href')); } });
   function iconFail(img, emoji){ img.parentNode.textContent = emoji; }
   function norm(s){ return (s || "").trim().toLowerCase(); }
   function openGated(url){
-    if(localStorage.getItem("fpbits_gate") === GATE_PW){ location.href = url; return; }
+    if(localStorage.getItem("fpbits_gate") === GATE_PW){ location.href = fresh(url); return; }
     pendingUrl = url;
     document.getElementById("gerr").textContent = "";
     document.getElementById("gpw").value = "";
@@ -276,7 +283,7 @@
   function submitGate(){
     if(norm(document.getElementById("gpw").value) === GATE_PW){
       localStorage.setItem("fpbits_gate", GATE_PW);
-      location.href = pendingUrl;
+      location.href = fresh(pendingUrl);
     } else {
       document.getElementById("gerr").textContent = "パスワードが違います";
     }
